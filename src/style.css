@@ -37,7 +37,11 @@ button { font: inherit; }
   background-image: radial-gradient(#dedee3 1px, transparent 1px);
   background-size: 20px 20px;
 }
-.plane { position: absolute; inset: 34px 55px 24px 116px; }
+.plane { position: absolute; inset: 34px 55px 24px 116px; transform-origin:50% 55%; animation:planeRock 5.2s ease-in-out infinite; }
+@keyframes planeRock {
+  0%, 100% { transform:translateY(0) rotate(-.35deg); }
+  50% { transform:translateY(-4px) rotate(.35deg); }
+}
 .fuselage { position: absolute; top: 55px; right: 0; left: 0; height: 56px; border-radius: 32px 8px 8px 32px; background: linear-gradient(180deg,#fff,#ededf1); box-shadow: 0 16px 24px #7777831a; }
 .fuselage::before { content:""; position:absolute; top: 24px; left: 46px; right: 38px; height: 5px; opacity: .75; background: radial-gradient(circle,#aeb0bb 2px,transparent 2.4px) 0 0/26px 5px repeat-x; }
 .nose-detail { position:absolute; top:79px; left:24px; width:26px; height:12px; border-radius:8px; background:#bbbcc6; }
@@ -64,7 +68,7 @@ button { font: inherit; }
 .desktop-seat-map { position:relative; display:grid; grid-template-columns:40px repeat(8,28px); grid-template-rows:18px repeat(3,28px) 16px repeat(3,28px); gap:6px 7px; align-items:center; margin-top:13px; }
 .axis-label { color:#aaaab2; font:500 9px ui-monospace,monospace; text-align:center; }
 .seat { position:relative; display:grid; width:28px; height:24px; place-items:center; border:0; border-radius:8px; color:transparent; background:#dddde2; cursor:pointer; transition:transform .18s, background .2s, box-shadow .2s; }
-.seat::after { content:""; position:absolute; top:2px; bottom:2px; left:-3px; width:5px; border-radius:5px 0 0 5px; background:#ededf0; }
+.seat::after { content:""; position:absolute; top:2px; right:-3px; bottom:2px; width:5px; border-radius:0 5px 5px 0; background:#ededf0; }
 .seat:hover:not(:disabled) { transform:translateY(-2px); }
 .seat.occupied { background:#bfc0c7; cursor:not-allowed; }
 .seat.selected { color:#fff; background:#5a3df2; box-shadow:0 4px 8px #5a3df24d; }
@@ -102,7 +106,7 @@ button { font: inherit; }
   .mobile-title h1 { font-size:14px; font-weight:750; }
   .avatar { display:grid; width:35px; height:35px; place-items:center; border-radius:50%; background:#e9cba8; font-size:11px; }
   .plane-stage { height:63px; margin-top:18px; border-radius:18px; background-image:none; }
-  .plane { inset:6px 15px 5px; }
+  .plane { inset:6px 15px 5px; animation-duration:5.8s; }
   .fuselage { top:15px; height:22px; border-radius:20px 4px 4px 20px; }
   .fuselage::before { top:9px; left:25px; right:17px; height:3px; background-size:17px 3px; background-image:radial-gradient(circle,#b8bac4 1.2px,transparent 1.4px); }
   .nose-detail { top:24px; left:10px; width:8px; height:4px; }
