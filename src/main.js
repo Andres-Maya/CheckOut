@@ -12,6 +12,7 @@ let activeSection = isMobile ? 2 : 1
 let selected = isMobile ? ['9A','9B','9C','9D'] : ['1A','2A','3A','4A']
 let displayedTotal = selected.length * sections[activeSection].price
 let animationFrame
+let lastAnimatedSeat = null
 
 const app = document.querySelector('#app')
 app.innerHTML = `
@@ -34,7 +35,7 @@ app.innerHTML = `
         <button class="icon-button" aria-label="Vista superior"><span class="h-4 w-4 rotate-45 border border-zinc-900"></span></button>
         <button class="icon-button" aria-label="Vista de cabina"><span class="h-3 w-4 rounded-t-full bg-zinc-950"></span></button>
       </div>
-      <div class="plane"><div class="wing"></div><div class="fuselage"></div><div class="nose-detail"></div><div id="locator" class="locator" data-label="Premium"></div></div>
+      <div class="plane"><div class="wing"></div><div class="plane-fins desktop-only"><i class="fin-main-top"></i><i class="fin-main-bottom"></i><i class="fin-tail-top"></i><i class="fin-tail-bottom"></i></div><div class="fuselage"></div><div class="nose-detail"></div><div id="locator" class="locator" data-label="Premium"></div></div>
     </div>
 
     <div class="sections-row mt-6 flex items-center justify-between gap-5">
@@ -77,7 +78,9 @@ function makeSeat(id) {
   const button = document.createElement('button')
   button.type = 'button'
   button.className = `seat${occupied.has(id) ? ' occupied' : ''}${selected.includes(id) ? ' selected' : ''}`
+  if (lastAnimatedSeat === id) button.classList.add('just-selected')
   button.dataset.seat = id
+  if (selected.includes(id)) button.dataset.order = String(selected.indexOf(id) + 1)
   button.setAttribute('aria-label', `Asiento ${id}${occupied.has(id) ? ', ocupado' : ''}`)
   button.setAttribute('aria-pressed', selected.includes(id).toString())
   button.disabled = occupied.has(id)
@@ -172,8 +175,14 @@ function animateTotal(from, to) {
 
 function toggleSeat(id) {
   const before = selected.reduce((sum, seat) => sum + sections[Math.floor((parseInt(seat) - 1) / 8) + 1].price, 0)
-  if (selected.includes(id)) selected = selected.filter(seat => seat !== id)
-  else selected = [...(selected.length === 4 ? selected.slice(1) : selected), id]
+  if (selected.includes(id)) {
+    selected = selected.filter(seat => seat !== id)
+    lastAnimatedSeat = null
+  } else {
+    selected = [...(selected.length === 4 ? selected.slice(1) : selected), id]
+    lastAnimatedSeat = id
+    setTimeout(() => { if (lastAnimatedSeat === id) lastAnimatedSeat = null }, 700)
+  }
   renderMaps()
   renderCheckout(true, before)
 }
