@@ -64,7 +64,7 @@ button { font: inherit; }
 .desktop-seat-map { position:relative; display:grid; grid-template-columns:40px repeat(8,28px); grid-template-rows:18px repeat(3,28px) 16px repeat(3,28px); gap:6px 7px; align-items:center; margin-top:13px; }
 .axis-label { color:#aaaab2; font:500 9px ui-monospace,monospace; text-align:center; }
 .seat { position:relative; display:grid; width:28px; height:24px; place-items:center; border:0; border-radius:8px; color:transparent; background:#dddde2; cursor:pointer; transition:transform .18s, background .2s, box-shadow .2s; }
-.seat::after { content:""; position:absolute; right:2px; bottom:-3px; left:2px; height:5px; border-radius:0 0 5px 5px; background:#ededf0; }
+.seat::after { content:""; position:absolute; top:2px; bottom:2px; left:-3px; width:5px; border-radius:5px 0 0 5px; background:#ededf0; }
 .seat:hover:not(:disabled) { transform:translateY(-2px); }
 .seat.occupied { background:#bfc0c7; cursor:not-allowed; }
 .seat.selected { color:#fff; background:#5a3df2; box-shadow:0 4px 8px #5a3df24d; }
@@ -118,6 +118,7 @@ button { font: inherit; }
   .available-copy { font-size:8px; }
   .mobile-seat-map { display:grid; grid-template-columns:repeat(3,29px) 20px repeat(3,29px); justify-content:space-between; gap:8px 4px; margin-top:12px; }
   .mobile-seat-map .seat { width:29px; height:24px; }
+  .mobile-seat-map .seat::after { top:auto; right:2px; bottom:-3px; left:2px; width:auto; height:5px; border-radius:0 0 5px 5px; }
   .row-number { display:grid; place-items:center; color:#aaaab2; font:500 9px ui-monospace,monospace; }
   .mobile-labels { display:grid; grid-template-columns:repeat(3,29px) 20px repeat(3,29px); justify-content:space-between; margin-bottom:3px; color:#b1b1b8; font:500 8px ui-monospace,monospace; text-align:center; }
   .checkout-bar { position:fixed; z-index:20; right:20px; bottom:18px; left:20px; display:grid; grid-template-columns:1fr 132px; grid-template-rows:auto auto; gap:12px; min-height:142px; margin:0; padding:18px 18px 16px; border-radius:25px 25px 40px 40px; color:#fff; background:#121215; box-shadow:0 -20px 35px #1112; }
