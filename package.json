@@ -1,0 +1,14 @@
+{
+  "name": "checkout-seat-booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs && node server.mjs",
+    "build": "node build.mjs",
+    "preview": "node server.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.3.3"
+  }
+}
